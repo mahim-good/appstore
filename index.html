@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahim Store - Next-Gen App Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        play: {
+                            green: '#01875f',
+                            greenHover: '#016e4d',
+                            greenLight: '#e6f3ef',
+                            surface: '#f8f9fa',
+                            darkSurface: '#131314',
+                            darkCard: '#1e1f20',
+                            darkHover: '#282a2c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-slate-900 dark:bg-play-darkSurface dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-play-green selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-play-darkSurface/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Brand Logo & Primary Nav -->
+                <div class="flex items-center gap-8">
+                    <a href="#" onclick="resetStore(); return false;" class="flex items-center gap-2.5 group">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-teal-500 to-emerald-400 flex items-center justify-center shadow-md shadow-teal-500/25 group-hover:scale-105 transition-transform">
+                            <svg class="w-5 h-5 text-white fill-current" viewBox="0 0 24 24">
+                                <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-bold text-xl tracking-tight text-slate-800 dark:text-white">
+                            Mahim <span class="bg-gradient-to-r from-blue-600 to-emerald-500 bg-clip-text text-transparent">Store</span>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Right Actions: Quick Search Trigger & Theme Toggle -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Quick Jump to Search Button -->
+                    <button onclick="focusSearchSection()" class="flex items-center gap-2 px-3 py-2 rounded-full bg-slate-100 dark:bg-play-darkCard hover:bg-slate-200/80 dark:hover:bg-play-darkHover text-slate-600 dark:text-slate-300 text-sm transition-colors">
+                        <i data-lucide="search" class="w-4 h-4 text-play-green dark:text-emerald-400"></i>
+                        <span class="hidden sm:inline font-medium">Search...</span>
+                        <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700">/</kbd>
+                    </button>
+
+                    <!-- Dark/Light Theme Toggle -->
+                    <button onclick="toggleTheme()" aria-label="Toggle Theme" class="p-2.5 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-play-darkCard transition-colors">
+                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="sun" class="w-5 h-5 block dark:hidden text-slate-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DEDICATED SEARCH HUB SECTION -->
+    <section id="dedicated-search-hub" class="relative overflow-hidden bg-gradient-to-b from-slate-50 via-emerald-50/30 to-white dark:from-[#18191b] dark:via-emerald-950/10 dark:to-play-darkSurface border-b border-slate-200/70 dark:border-slate-800/80 pt-8 pb-10">
+        <!-- Decorative Background Glow -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-emerald-400/10 dark:bg-emerald-500/10 blur-3xl rounded-full pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="text-center mb-6">
+                <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                    Discover your next favorite experience
+                </h1>
+                <p class="mt-2 text-sm sm:text-base text-slate-500 dark:text-slate-400">
+                    Search across thousands of curated apps, indie games, and productivity tools.
+                </p>
+            </div>
+
+            <!-- Main Dedicated Search Bar Container -->
+            <div class="relative group">
+                <div class="flex items-center w-full bg-white dark:bg-play-darkCard rounded-2xl shadow-lg shadow-slate-200/60 dark:shadow-black/40 border-2 border-slate-200/80 dark:border-slate-700/80 focus-within:border-play-green dark:focus-within:border-emerald-400 transition-all duration-200 px-4 py-3 sm:py-3.5">
+                    <i data-lucide="search" class="w-5 h-5 sm:w-6 sm:h-6 text-slate-400 group-focus-within:text-play-green dark:group-focus-within:text-emerald-400 transition-colors shrink-0"></i>
+                    
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Search for apps, games, developers, or tags..." 
+                        autocomplete="off"
+                        class="w-full bg-transparent border-none focus:outline-none focus:ring-0 px-3 sm:px-4 text-base sm:text-lg text-slate-900 dark:text-white placeholder-slate-400"
+                    >
+
+                    <!-- Clear Search Button -->
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden p-1.5 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors mr-1">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Voice Search Simulation Button -->
+                    <button onclick="simulateVoiceSearch()" title="Voice Search" class="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-play-green dark:hover:text-emerald-400 transition-colors shrink-0">
+                        <i data-lucide="mic" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Live Instant Search Dropdown Preview (Appears when typing) -->
+                <div id="search-suggestions-dropdown" class="hidden absolute left-0 right-0 top-full mt-2 bg-white dark:bg-play-darkCard rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden z-30">
+                    <div class="p-2" id="suggestions-list">
+                        <!-- Dynamic suggestions injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending & Quick Search Chips + Advanced Filters -->
+            <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <!-- Trending Search Chips -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1 shrink-0">
+                        <i data-lucide="trending-up" class="w-3.5 h-3.5 text-emerald-500"></i> Trending:
+                    </span>
+                    <button onclick="applyQuickSearch('Niobium')" class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-play-darkCard border border-slate-200 dark:border-slate-700 hover:border-play-green dark:hover:border-emerald-400 text-slate-700 dark:text-slate-300 transition-colors shrink-0">
+                        Niobium Lite
+                    </button>
+                    <button onclick="applyQuickSearch('MOLOM Runner')" class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-play-darkCard border border-slate-200 dark:border-slate-700 hover:border-play-green dark:hover:border-emerald-400 text-slate-700 dark:text-slate-300 transition-colors shrink-0">
+                        MOLOM Runner
+                    </button>
+                    <button onclick="applyQuickSearch('3D Runner')" class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-play-darkCard border border-slate-200 dark:border-slate-700 hover:border-play-green dark:hover:border-emerald-400 text-slate-700 dark:text-slate-300 transition-colors shrink-0">
+                        3D Runner
+                    </button>
+                    <button onclick="applyQuickSearch('Browser')" class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-play-darkCard border border-slate-200 dark:border-slate-700 hover:border-play-green dark:hover:border-emerald-400 text-slate-700 dark:text-slate-300 transition-colors shrink-0">
+                        Browser
+                    </button>
+                </div>
+
+                <!-- Quick Filter Toggles -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="filter-free-btn" onclick="toggleFilter('free')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-play-darkCard text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5">
+                        <span>Free Only</span>
+                    </button>
+                    <button id="filter-rating-btn" onclick="toggleFilter('topRated')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-play-darkCard text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5">
+                        <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i>
+                        <span>4.5+ Stars</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN STOREFRONT CONTENT -->
+    <main id="storefront-view" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
+
+        <!-- Category Pills Filter Bar -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 border-b border-slate-100 dark:border-slate-800/80" id="category-pills">
+            <button onclick="selectCategory('All')" data-category="All" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm transition-all shrink-0">
+                All
+            </button>
+            <button onclick="selectCategory('Games')" data-category="Games" class="cat-pill px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 dark:bg-play-darkCard dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-play-darkHover transition-all shrink-0">
+                Games
+            </button>
+            <button onclick="selectCategory('Apps')" data-category="Apps" class="cat-pill px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 dark:bg-play-darkCard dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-play-darkHover transition-all shrink-0">
+                Apps
+            </button>
+            <button onclick="selectCategory('Action')" data-category="Action" class="cat-pill px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 dark:bg-play-darkCard dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-play-darkHover transition-all shrink-0">
+                Action & RPG
+            </button>
+            <button onclick="selectCategory('Productivity')" data-category="Productivity" class="cat-pill px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 dark:bg-play-darkCard dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-play-darkHover transition-all shrink-0">
+                Productivity
+            </button>
+        </div>
+
+        <!-- Featured Editorial Hero Banner (Hidden when actively searching) -->
+        <section id="featured-banner-section" class="mb-10">
+            <div id="featured-banner-container" class="grid grid-cols-1 gap-6">
+                <!-- Dynamic Featured Banner injected via JS -->
+            </div>
+        </section>
+
+        <!-- Dynamic Results Header -->
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 id="section-heading" class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                    Recommended for you
+                </h2>
+                <p id="section-subheading" class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                    Based on your recent activity and top charts
+                </p>
+            </div>
+            <span id="results-count" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-play-darkCard text-slate-600 dark:text-slate-300">
+                12 apps
+            </span>
+        </div>
+
+        <!-- Apps & Games Grid -->
+        <div id="apps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- App cards dynamically rendered here -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden py-16 text-center max-w-md mx-auto">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-play-darkCard flex items-center justify-center mx-auto mb-4 text-slate-400">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">No matching apps found</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">
+                Try adjusting your search keywords, clearing active filters, or exploring another category.
+            </p>
+            <button onclick="resetStore()" class="px-5 py-2.5 rounded-full bg-play-green hover:bg-play-greenHover text-white font-semibold text-sm transition-colors">
+                Reset Search & Filters
+            </button>
+        </div>
+
+    </main>
+
+    <!-- FULL-PAGE GOOGLE PLAY STYLE APP DETAILS VIEW -->
+    <section id="app-details-page" class="hidden min-h-screen bg-white dark:bg-play-darkSurface pb-16">
+        <!-- Sticky Sub-Header with Back Button -->
+        <div class="sticky top-16 z-30 bg-white/95 dark:bg-play-darkSurface/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+                <button onclick="closeAppDetails()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-play-green dark:hover:text-emerald-400 transition-colors py-1.5 px-3 -ml-3 rounded-full hover:bg-slate-100 dark:hover:bg-play-darkCard">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    <span>Back to Store</span>
+                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="shareCurrentApp()" class="p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-play-darkCard transition-colors" title="Share">
+                        <i data-lucide="share-2" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="toggleWishlist()" id="wishlist-btn" class="p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-play-darkCard transition-colors" title="Add to Wishlist">
+                        <i data-lucide="bookmark" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full-Width Hero Gradient Backdrop -->
+        <div id="detail-hero-banner" class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white">
+            <div class="absolute inset-0 bg-black/25"></div>
+            <div class="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+                    <!-- Left: Icon + Title + Metadata -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                        <div id="detail-icon-box" class="w-24 h-24 sm:w-32 sm:h-32 rounded-[28px] flex items-center justify-center shadow-2xl shrink-0 text-white ring-4 ring-white/15">
+                            <!-- Icon injected via JS -->
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span id="detail-category-badge" class="px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 backdrop-blur-md text-white">
+                                    Category
+                                </span>
+                            </div>
+                            <h1 id="detail-title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+                                App Title
+                            </h1>
+                            <p id="detail-developer" class="text-base sm:text-lg font-semibold text-emerald-300 mt-1">
+                                Developer Name
+                            </p>
+                            <p id="detail-tags" class="text-xs sm:text-sm text-slate-300 mt-2">
+                                Tags
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Primary Install Action Box -->
+                    <div id="detail-action-container" class="w-full md:w-72 shrink-0">
+                        <!-- Dynamic Install / Progress / Open buttons -->
+                    </div>
+                </div>
+
+                <!-- Google Play Stats Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 sm:divide-x sm:divide-white/15 mt-10 pt-6 border-t border-white/15 max-w-2xl">
+                    <div class="sm:pr-6">
+                        <div class="font-bold text-lg sm:text-xl text-white flex items-center gap-1.5">
+                            <span id="detail-rating">4.9</span>
+                            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                        </div>
+                        <div class="text-xs text-slate-300 mt-0.5" id="detail-reviews">420K reviews</div>
+                    </div>
+                    <div class="sm:px-6">
+                        <div class="font-bold text-lg sm:text-xl text-white" id="detail-downloads">10M+</div>
+                        <div class="text-xs text-slate-300 mt-0.5">Downloads</div>
+                    </div>
+                    <div class="sm:px-6">
+                        <div class="font-bold text-lg sm:text-xl text-white" id="detail-size">2.4 GB</div>
+                        <div class="text-xs text-slate-300 mt-0.5">Download size</div>
+                    </div>
+                    <div class="sm:pl-6">
+                        <div class="inline-flex items-center justify-center px-2 py-0.5 rounded bg-white/15 font-bold text-sm text-white">
+                            PEGI 12
+                        </div>
+                        <div class="text-xs text-slate-300 mt-1">Rated for 12+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Two-Column Content Body -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                
+                <!-- Left Primary Column (2/3 width): About, Data safety, Ratings & Reviews -->
+                <div class="lg:col-span-2 space-y-10">
+                    
+                    <!-- About this App / Game -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 id="detail-about-heading" class="font-display text-xl font-bold text-slate-900 dark:text-white">
+                                About this app
+                            </h2>
+                            <span id="detail-version-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-play-darkCard text-slate-600 dark:text-slate-300">
+                                Version 0.3
+                            </span>
+                        </div>
+                        <p id="detail-description" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Detailed description goes here.
+                        </p>
+                        <div id="detail-repo-link-container" class="hidden mt-4">
+                            <a id="detail-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-play-darkCard hover:bg-slate-200 dark:hover:bg-play-darkHover text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i>
+                                <span>View Source & Releases on GitHub</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Feature Chips -->
+                        <div id="detail-feature-chips" class="flex flex-wrap gap-2 mt-5">
+                            <!-- Chips injected via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Data Safety Card (Signature Google Play Element) -->
+                    <div class="pt-6 border-t border-slate-200/80 dark:border-slate-800">
+                        <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">
+                            Data safety
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">
+                            Safety starts with understanding how developers collect and share your data.
+                        </p>
+                        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-play-darkCard space-y-4 text-sm">
+                            <div class="flex items-start gap-3.5">
+                                <i data-lucide="share-2" class="w-5 h-5 text-slate-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <div class="font-semibold text-slate-900 dark:text-white">No data shared with third parties</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">The developer says this app doesn't share user data with other companies or organizations.</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <i data-lucide="lock" class="w-5 h-5 text-slate-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <div class="font-semibold text-slate-900 dark:text-white">Data is encrypted in transit</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Your connection is secured using modern TLS encryption standards.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ratings & Reviews Breakdown -->
+                    <div class="pt-6 border-t border-slate-200/80 dark:border-slate-800">
+                        <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-5">
+                            Ratings and reviews
+                        </h2>
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-8 p-6 rounded-2xl bg-slate-50 dark:bg-play-darkCard border border-slate-200/70 dark:border-slate-800">
+                            <!-- Big Score -->
+                            <div class="text-center sm:text-left shrink-0">
+                                <div id="detail-big-rating" class="font-display text-5xl font-extrabold text-slate-900 dark:text-white">4.9</div>
+                                <div class="flex items-center justify-center sm:justify-start gap-1 my-2 text-amber-400">
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                </div>
+                                <div id="detail-total-reviews-sub" class="text-xs text-slate-500 dark:text-slate-400">12.4K total ratings</div>
+                            </div>
+
+                            <!-- 5-to-1 Star Progress Bars -->
+                            <div class="flex-1 w-full space-y-2">
+                                <div class="flex items-center gap-3 text-xs font-semibold">
+                                    <span class="w-3 text-slate-600 dark:text-slate-400">5</span>
+                                    <div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                                        <div class="h-full bg-play-green dark:bg-emerald-400 rounded-full" style="width: 84%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-xs font-semibold">
+                                    <span class="w-3 text-slate-600 dark:text-slate-400">4</span>
+                                    <div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                                        <div class="h-full bg-play-green dark:bg-emerald-400 rounded-full" style="width: 11%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-xs font-semibold">
+                                    <span class="w-3 text-slate-600 dark:text-slate-400">3</span>
+                                    <div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                                        <div class="h-full bg-play-green dark:bg-emerald-400 rounded-full" style="width: 3%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-xs font-semibold">
+                                    <span class="w-3 text-slate-600 dark:text-slate-400">2</span>
+                                    <div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                                        <div class="h-full bg-play-green dark:bg-emerald-400 rounded-full" style="width: 1%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-xs font-semibold">
+                                    <span class="w-3 text-slate-600 dark:text-slate-400">1</span>
+                                    <div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                                        <div class="h-full bg-play-green dark:bg-emerald-400 rounded-full" style="width: 1%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sample User Reviews -->
+                        <div class="mt-6 space-y-4">
+                            <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center">AR</div>
+                                        <span class="text-sm font-semibold text-slate-900 dark:text-white">Ayan Rahman</span>
+                                    </div>
+                                    <span class="text-xs text-slate-400">December 5, 2026</span>
+                                </div>
+                                <div class="flex items-center gap-0.5 text-amber-400 mb-2">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                </div>
+                                <p class="text-sm text-slate-600 dark:text-slate-300">
+                                    Super lightweight and fast Android browser powered by System WebView. Zero bloat and smooth browsing!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar Column (1/3 width): What's New -->
+                <div class="space-y-8">
+                    <!-- What's New Card -->
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-play-darkCard border border-slate-200/80 dark:border-slate-800">
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-play-green dark:text-emerald-400"></i>
+                            What's new
+                        </h3>
+                        <p id="detail-whats-new" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            • Latest v0.3 release powered by Android System WebView.<br>
+                            • Fast, minimal, and lightweight browsing experience.<br>
+                            • Performance and stability improvements.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-4 sm:right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 dark:text-play-green shrink-0"></i>
+        <span id="toast-message">Action completed</span>
+    </div>
+
+    <script>
+        // Store Catalog Data: MOLOM Runner (Game) & Niobium Lite (App)
+        const storeCatalog = [
+            {
+                id: 1,
+                name: "MOLOM Runner",
+                developer: "mahim11184",
+                type: "games",
+                category: "Action",
+                rating: 4.9,
+                reviews: "4.8K",
+                downloads: "100K+",
+                size: "84 MB",
+                price: "Free",
+                isFree: true,
+                version: "Latest Release",
+                icon: "gamepad-2",
+                iconUrl: "https://raw.githubusercontent.com/mahim11184/Molom_runner_apk/main/app/src/main/res/drawable-nodpi/ic_launcher.png",
+                gradient: "from-amber-500 via-orange-600 to-rose-600",
+                bannerGradient: "from-slate-900 via-orange-950 to-rose-950",
+                badgeText: "Featured 3D Endless Runner",
+                tags: ["3D Runner", "Endless Runner", "Action", "Arcade", "Offline"],
+                repoUrl: "https://github.com/mahim11184/Molom_runner_apk",
+                releaseUrl: "https://github.com/mahim11184/Molom_runner_apk/releases/download/Um/base.apk",
+                description: "MOLOM Runner is a 3D endless running game featuring four unique worlds—City, Forest, Lava and Cave. Run, jump, slide, climb ramps, collect coins, use power-ups, equip customizable gear, spray graffiti and escape the pursuing police. Survive with a health system, overcome increasingly challenging obstacles and beat your high score!",
+                whatsNew: "• Four unique 3D worlds: City, Forest, Lava, and Cave.<br>• Customizable gear, power-ups, and graffiti spraying.<br>• Health system and high-speed police pursuit mechanics."
+            },
+            {
+                id: 2,
+                name: "Niobium Lite",
+                developer: "mahim11184",
+                type: "apps",
+                category: "Productivity",
+                rating: 4.9,
+                reviews: "1.2K",
+                downloads: "50K+",
+                size: "4.2 MB",
+                price: "Free",
+                isFree: true,
+                version: "Version 0.3",
+                icon: "globe",
+                iconUrl: "https://raw.githubusercontent.com/mahim11184/Niobium-lite/main/ic_launcher.png",
+                gradient: "from-blue-600 via-teal-500 to-emerald-500",
+                bannerGradient: "from-slate-900 via-teal-950 to-emerald-950",
+                badgeText: "Featured Android Browser",
+                tags: ["Browser", "WebView", "Lightweight", "Fast", "Open Source"],
+                repoUrl: "https://github.com/mahim11184/Niobium-lite",
+                releaseUrl: "https://github.com/mahim11184/Niobium-lite/releases/download/0.3/niobium_lite_.apk",
+                description: "Niobium Lite is an Android browser powered by Android System WebView.",
+                whatsNew: "• Latest v0.3 release powered by Android System WebView.<br>• Fast, minimal, and lightweight browsing experience.<br>• Performance and stability improvements."
+            }
+        ];
+
+        // Helper to render official launcher icon with fallback to Lucide icon
+        function renderAppIconHtml(app, fallbackSizeClass = "w-8 h-8") {
+            if (app.iconUrl) {
+                return `
+                    <img src="${app.iconUrl}" alt="${escapeHtml(app.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <i data-lucide="${app.icon}" class="${fallbackSizeClass} hidden"></i>
+                `;
+            }
+            return `<i data-lucide="${app.icon}" class="${fallbackSizeClass}"></i>`;
+        }
+
+        // Application State
+        let state = {
+            selectedCategory: 'All',
+            searchQuery: '',
+            filterFreeOnly: false,
+            filterTopRated: false,
+            installedIds: new Set(),
+            installingIds: new Map(), // id -> progress %
+            activeModalAppId: null
+        };
+
+        // Initialize Lucide Icons & Render Initial View
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderApps();
+            setupSearchListeners();
+            setupKeyboardShortcuts();
+        });
+
+        // Theme Toggle
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            showToast(isDark ? 'Switched to Dark Theme' : 'Switched to Light Theme');
+        }
+
+        // Dedicated Search Input Handlers
+        function setupSearchListeners() {
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+            const dropdown = document.getElementById('search-suggestions-dropdown');
+
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value.trim();
+                
+                // Toggle clear button
+                if (state.searchQuery.length > 0) {
+                    clearBtn.classList.remove('hidden');
+                    renderSearchSuggestions(state.searchQuery);
+                    dropdown.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                    dropdown.classList.add('hidden');
+                }
+
+                renderApps();
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#dedicated-search-hub')) {
+                    dropdown.classList.add('hidden');
+                }
+            });
+
+            searchInput.addEventListener('focus', () => {
+                if (state.searchQuery.length > 0) {
+                    dropdown.classList.remove('hidden');
+                }
+            });
+        }
+
+        // Keyboard Shortcut '/' to focus Search
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+                    e.preventDefault();
+                    closeAppDetails();
+                    focusSearchSection();
+                } else if (e.key === 'Escape') {
+                    closeAppDetails();
+                    document.getElementById('search-suggestions-dropdown').classList.add('hidden');
+                }
+            });
+        }
+
+        function focusSearchSection() {
+            closeAppDetails();
+            const searchInput = document.getElementById('search-input');
+            searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => searchInput.focus(), 200);
+        }
+
+        // Instant Search Suggestions Dropdown
+        function renderSearchSuggestions(query) {
+            const list = document.getElementById('suggestions-list');
+            const q = query.toLowerCase();
+            
+            const matches = storeCatalog.filter(app => 
+                app.name.toLowerCase().includes(q) || 
+                app.developer.toLowerCase().includes(q) ||
+                app.tags.some(t => t.toLowerCase().includes(q))
+            ).slice(0, 4);
+
+            if (matches.length === 0) {
+                list.innerHTML = `
+                    <div class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400">
+                        Press Enter to search for "<span class="font-semibold text-slate-800 dark:text-white">${escapeHtml(query)}</span>"
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = matches.map(app => `
+                <button onclick="selectSuggestion('${escapeHtml(app.name)}', ${app.id})" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-play-darkHover transition-colors text-left">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr ${app.gradient} overflow-hidden flex items-center justify-center text-white shrink-0">
+                            ${renderAppIconHtml(app, "w-4 h-4")}
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-slate-900 dark:text-white">${app.name}</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">${app.developer} • ${app.category}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">${app.rating} ★</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                </button>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function selectSuggestion(name, appId) {
+            const searchInput = document.getElementById('search-input');
+            searchInput.value = name;
+            state.searchQuery = name;
+            document.getElementById('search-suggestions-dropdown').classList.add('hidden');
+            renderApps();
+            openAppModal(appId);
+        }
+
+        function applyQuickSearch(term) {
+            const searchInput = document.getElementById('search-input');
+            searchInput.value = term;
+            state.searchQuery = term;
+            document.getElementById('clear-search-btn').classList.remove('hidden');
+            renderApps();
+        }
+
+        function clearSearch() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.value = '';
+            state.searchQuery = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            document.getElementById('search-suggestions-dropdown').classList.add('hidden');
+            renderApps();
+        }
+
+        function simulateVoiceSearch() {
+            showToast(`Listening... Heard "Niobium Lite"`);
+            applyQuickSearch("Niobium Lite");
+        }
+
+        // Toggle Quick Filters (Free Only / 4.5+ Stars)
+        function toggleFilter(filterType) {
+            if (filterType === 'free') {
+                state.filterFreeOnly = !state.filterFreeOnly;
+                const btn = document.getElementById('filter-free-btn');
+                btn.classList.toggle('border-play-green', state.filterFreeOnly);
+                btn.classList.toggle('bg-play-greenLight', state.filterFreeOnly);
+                btn.classList.toggle('text-play-green', state.filterFreeOnly);
+                btn.classList.toggle('dark:bg-emerald-950/60', state.filterFreeOnly);
+                btn.classList.toggle('dark:text-emerald-400', state.filterFreeOnly);
+            } else if (filterType === 'topRated') {
+                state.filterTopRated = !state.filterTopRated;
+                const btn = document.getElementById('filter-rating-btn');
+                btn.classList.toggle('border-play-green', state.filterTopRated);
+                btn.classList.toggle('bg-play-greenLight', state.filterTopRated);
+                btn.classList.toggle('text-play-green', state.filterTopRated);
+                btn.classList.toggle('dark:bg-emerald-950/60', state.filterTopRated);
+                btn.classList.toggle('dark:text-emerald-400', state.filterTopRated);
+            }
+            renderApps();
+        }
+
+        // Switch Main Navigation Tabs
+        function switchMainTab(tab) {
+            closeAppDetails();
+            state.activeTab = tab;
+            
+            // Update desktop nav styling
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const isActive = btn.dataset.tab === tab;
+                if (isActive) {
+                    btn.className = "nav-tab px-4 py-2 rounded-full text-sm font-semibold text-play-green dark:text-emerald-400 bg-play-greenLight dark:bg-emerald-950/50 transition-all";
+                } else {
+                    btn.className = "nav-tab px-4 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-play-darkCard transition-all";
+                }
+            });
+
+            // Update mobile nav styling
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                const isActive = btn.dataset.mobileTab === tab;
+                btn.classList.toggle('text-play-green', isActive);
+                btn.classList.toggle('dark:text-emerald-400', isActive);
+                btn.classList.toggle('text-slate-500', !isActive);
+                btn.classList.toggle('dark:text-slate-400', !isActive);
+            });
+
+            renderApps();
+        }
+
+        // Select Category Pill
+        function selectCategory(category) {
+            state.selectedCategory = category;
+            document.querySelectorAll('.cat-pill').forEach(pill => {
+                const isSelected = pill.dataset.category === category;
+                if (isSelected) {
+                    pill.className = "cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm transition-all shrink-0";
+                } else {
+                    pill.className = "cat-pill px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 dark:bg-play-darkCard dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-play-darkHover transition-all shrink-0";
+                }
+            });
+            renderApps();
+        }
+
+        function resetStore() {
+            closeAppDetails();
+            state.selectedCategory = 'All';
+            state.searchQuery = '';
+            state.filterFreeOnly = false;
+            state.filterTopRated = false;
+            
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            
+            // Reset filter buttons visual state
+            ['filter-free-btn', 'filter-rating-btn'].forEach(id => {
+                const btn = document.getElementById(id);
+                btn.classList.remove('border-play-green', 'bg-play-greenLight', 'text-play-green', 'dark:bg-emerald-950/60', 'dark:text-emerald-400');
+            });
+
+            selectCategory('All');
+        }
+
+        // Core Filtering & Rendering Logic
+        function renderApps() {
+            const grid = document.getElementById('apps-grid');
+            const emptyState = document.getElementById('empty-state');
+            const bannerSection = document.getElementById('featured-banner-section');
+            const heading = document.getElementById('section-heading');
+            const subheading = document.getElementById('section-subheading');
+            const countBadge = document.getElementById('results-count');
+
+            // Hide featured hero banner when searching or filtering specifically
+            const isFiltering = state.searchQuery.length > 0 || state.selectedCategory !== 'All' || state.filterFreeOnly || state.filterTopRated;
+            bannerSection.classList.toggle('hidden', isFiltering);
+
+            // Filter catalog (All games & apps shown together by default)
+            const filtered = storeCatalog.filter(app => {
+                // Category / Type filter
+                if (state.selectedCategory === 'Games' && app.type !== 'games') return false;
+                if (state.selectedCategory === 'Apps' && app.type !== 'apps') return false;
+                if (state.selectedCategory !== 'All' && state.selectedCategory !== 'Games' && state.selectedCategory !== 'Apps' && app.category !== state.selectedCategory) return false;
+
+                // Quick filters
+                if (state.filterFreeOnly && !app.isFree) return false;
+                if (state.filterTopRated && app.rating < 4.5) return false;
+
+                // Search query filter
+                if (state.searchQuery.length > 0) {
+                    const q = state.searchQuery.toLowerCase();
+                    const matchesName = app.name.toLowerCase().includes(q);
+                    const matchesDev = app.developer.toLowerCase().includes(q);
+                    const matchesCat = app.category.toLowerCase().includes(q);
+                    const matchesTag = app.tags.some(t => t.toLowerCase().includes(q));
+                    if (!matchesName && !matchesDev && !matchesCat && !matchesTag) return false;
+                }
+
+                return true;
+            });
+
+            // Render Featured Hero Banner
+            const featuredApp = storeCatalog[0];
+            const bannerContainer = document.getElementById('featured-banner-container');
+            if (bannerContainer && featuredApp) {
+                bannerContainer.innerHTML = `
+                    <div onclick="openAppModal(${featuredApp.id})" class="relative rounded-3xl overflow-hidden bg-gradient-to-br ${featuredApp.bannerGradient} text-white p-6 sm:p-8 flex flex-col justify-between min-h-[240px] cursor-pointer group shadow-xl shadow-slate-950/15">
+                        <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/10 blur-2xl group-hover:scale-110 transition-transform duration-500"></div>
+                        <div class="absolute right-10 bottom-4 w-48 h-48 rounded-full bg-emerald-400/15 blur-xl"></div>
+                        
+                        <div class="relative z-10">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 backdrop-blur-md text-emerald-200 mb-4">
+                                <i data-lucide="${featuredApp.icon}" class="w-3.5 h-3.5"></i> ${featuredApp.badgeText}
+                            </span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-extrabold max-w-xl leading-tight">
+                                ${featuredApp.name}
+                            </h2>
+                            <p class="mt-2 text-sm sm:text-base text-slate-100/90 max-w-2xl line-clamp-2">
+                                ${featuredApp.description}
+                            </p>
+                        </div>
+
+                        <div class="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/15">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-900/50 overflow-hidden flex items-center justify-center shadow-lg border border-white/15">
+                                    ${renderAppIconHtml(featuredApp, "w-6 h-6")}
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-sm">${featuredApp.name}</div>
+                                    <div class="text-xs text-slate-200">${featuredApp.developer} • ${featuredApp.category} • ${featuredApp.price}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <a href="${featuredApp.releaseUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); triggerExternalApkDownload(${featuredApp.id});" class="px-6 py-2.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm transition-colors shadow-md">
+                                    Download
+                                </a>
+                                <button class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition-colors">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Update Section Headings
+            if (state.searchQuery.length > 0) {
+                heading.textContent = `Search results for "${state.searchQuery}"`;
+                subheading.textContent = `Showing all matching games & apps across Mahim Store`;
+            } else if (state.selectedCategory !== 'All') {
+                heading.textContent = `Top in ${state.selectedCategory}`;
+                subheading.textContent = `Curated picks and highest rated releases`;
+            } else {
+                heading.textContent = 'All Games & Apps';
+                subheading.textContent = 'Explore all available releases on Mahim Store';
+            }
+
+            countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'result' : 'results'}`;
+
+            // Handle Empty State
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            // Render Cards
+            grid.innerHTML = filtered.map(app => {
+                const isInstalled = state.installedIds.has(app.id);
+                const isInstalling = state.installingIds.has(app.id);
+                const progress = state.installingIds.get(app.id) || 0;
+
+                let actionButtonHtml = '';
+                if (isInstalling) {
+                    actionButtonHtml = `
+                        <div class="w-24">
+                            <div class="flex justify-between text-[10px] font-bold text-play-green dark:text-emerald-400 mb-1">
+                                <span>Installing</span>
+                                <span>${progress}%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-play-green dark:bg-emerald-400 transition-all duration-200" style="width: ${progress}%"></div>
+                            </div>
+                        </div>
+                    `;
+                } else if (isInstalled) {
+                    actionButtonHtml = `
+                        <button onclick="event.stopPropagation(); launchApp('${escapeHtml(app.name)}')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-play-green dark:text-emerald-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            Open
+                        </button>
+                    `;
+                } else {
+                    actionButtonHtml = app.releaseUrl ? `
+                        <a href="${app.releaseUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); triggerExternalApkDownload(${app.id});" class="px-4 py-1.5 rounded-full text-xs font-bold bg-play-green hover:bg-play-greenHover text-white shadow-sm shadow-emerald-600/20 transition-all">
+                            Download
+                        </a>
+                    ` : `
+                        <button onclick="event.stopPropagation(); installApp(${app.id})" class="px-4 py-1.5 rounded-full text-xs font-bold bg-play-green hover:bg-play-greenHover text-white shadow-sm shadow-emerald-600/20 transition-all">
+                            ${app.isFree ? 'Install' : app.price}
+                        </button>
+                    `;
+                }
+
+                return `
+                    <div onclick="openAppModal(${app.id})" class="group bg-white dark:bg-play-darkCard hover:bg-slate-50/90 dark:hover:bg-play-darkHover rounded-2xl p-4 border border-slate-200/70 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-sm hover:shadow-md">
+                        <div class="flex items-start gap-3.5">
+                            <!-- App Icon -->
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr ${app.gradient} overflow-hidden flex items-center justify-center text-white shadow-md shrink-0 group-hover:scale-105 transition-transform duration-200">
+                                ${renderAppIconHtml(app, "w-8 h-8")}
+                            </div>
+                            
+                            <!-- App Info -->
+                            <div class="flex-1 min-w-0">
+                                <h3 class="font-display font-bold text-base text-slate-900 dark:text-white truncate group-hover:text-play-green dark:group-hover:text-emerald-400 transition-colors">
+                                    ${app.name}
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                                    ${app.developer}
+                                </p>
+                                <div class="flex items-center gap-2 mt-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+                                    <span class="flex items-center gap-0.5">
+                                        ${app.rating} <i data-lucide="star" class="w-3 h-3 text-amber-400 fill-amber-400"></i>
+                                    </span>
+                                    <span class="text-slate-300 dark:text-slate-600">•</span>
+                                    <span>${app.size}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer: Tags & Install Button -->
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                                ${app.category}
+                            </span>
+                            ${actionButtonHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Trigger External Browser Download (Bypasses WebView / iFrame restrictions)
+        function triggerExternalApkDownload(id) {
+            const app = storeCatalog.find(a => a.id === id);
+            if (!app || !app.releaseUrl) return;
+            window.open(app.releaseUrl, '_blank', 'noopener,noreferrer');
+            showToast('Opening APK download in your browser...');
+        }
+
+        // Simulated App Installation Flow + Real GitHub Release Download
+        function installApp(id) {
+            const app = storeCatalog.find(a => a.id === id);
+            if (!app) return;
+
+            // Open directly in external browser if it's an APK release URL
+            if (app.releaseUrl) {
+                triggerExternalApkDownload(id);
+                return;
+            }
+
+            if (state.installingIds.has(id) || state.installedIds.has(id)) return;
+
+            state.installingIds.set(id, 5);
+            renderApps();
+            if (state.activeModalAppId === id) updateDetailActionArea(app);
+
+            const interval = setInterval(() => {
+                const current = state.installingIds.get(id) || 0;
+                const next = current + Math.floor(Math.random() * 25) + 15;
+
+                if (next >= 100) {
+                    clearInterval(interval);
+                    state.installingIds.delete(id);
+                    state.installedIds.add(id);
+                    renderApps();
+                    if (state.activeModalAppId === id) updateDetailActionArea(app);
+                    showToast(`${app.name} release ready!`);
+                } else {
+                    state.installingIds.set(id, next);
+                    renderApps();
+                    if (state.activeModalAppId === id) updateDetailActionArea(app);
+                }
+            }, 300);
+        }
+
+        function uninstallApp(id) {
+            const app = storeCatalog.find(a => a.id === id);
+            state.installedIds.delete(id);
+            renderApps();
+            if (state.activeModalAppId === id) updateDetailActionArea(app);
+            showToast(`Uninstalled ${app.name}`);
+        }
+
+        function launchApp(name) {
+            showToast(`Launching ${name}...`);
+        }
+
+        // Full-Page Google Play App Detail View Logic
+        function openAppModal(id) {
+            const app = storeCatalog.find(a => a.id === id);
+            if (!app) return;
+
+            state.activeModalAppId = id;
+
+            // Hide storefront & search hub, show full-page details
+            document.getElementById('dedicated-search-hub').classList.add('hidden');
+            document.getElementById('storefront-view').classList.add('hidden');
+            const detailPage = document.getElementById('app-details-page');
+            detailPage.classList.remove('hidden');
+
+            // Populate Hero & Metadata
+            document.getElementById('detail-category-badge').textContent = `${app.type === 'games' ? 'Game' : 'App'} • ${app.category}`;
+            document.getElementById('detail-title').textContent = app.name;
+            document.getElementById('detail-developer').textContent = app.developer;
+            document.getElementById('detail-tags').textContent = app.tags.join(' • ');
+            document.getElementById('detail-rating').textContent = app.rating;
+            document.getElementById('detail-reviews').textContent = `${app.reviews} reviews`;
+            document.getElementById('detail-downloads').textContent = app.downloads;
+            document.getElementById('detail-size').textContent = app.size;
+            
+            document.getElementById('detail-about-heading').textContent = `About this ${app.type === 'games' ? 'game' : 'app'}`;
+            document.getElementById('detail-version-badge').textContent = app.version || 'Version 4.2.0';
+            document.getElementById('detail-description').textContent = app.description;
+            if (app.whatsNew) {
+                document.getElementById('detail-whats-new').innerHTML = app.whatsNew;
+            }
+            
+            const repoContainer = document.getElementById('detail-repo-link-container');
+            const repoLink = document.getElementById('detail-repo-link');
+            if (app.releaseUrl || app.repoUrl) {
+                repoContainer.classList.remove('hidden');
+                repoLink.href = app.releaseUrl || app.repoUrl;
+            } else {
+                repoContainer.classList.add('hidden');
+            }
+
+            // Icon Box & Hero Banner Theme
+            const iconBox = document.getElementById('detail-icon-box');
+            iconBox.className = `w-24 h-24 sm:w-32 sm:h-32 rounded-[28px] bg-gradient-to-tr ${app.gradient} overflow-hidden flex items-center justify-center shadow-2xl shrink-0 text-white ring-4 ring-white/15`;
+            iconBox.innerHTML = renderAppIconHtml(app, "w-12 h-12 sm:w-16 sm:h-16");
+
+            // Feature Chips
+            document.getElementById('detail-feature-chips').innerHTML = app.tags.map(tag => `
+                <span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-play-darkCard text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700">
+                    #${tag}
+                </span>
+            `).join('');
+
+            // Ratings Summary
+            document.getElementById('detail-big-rating').textContent = app.rating;
+            document.getElementById('detail-total-reviews-sub').textContent = `${app.reviews} total ratings`;
+
+            // Update Action Button & Scroll to Top
+            updateDetailActionArea(app);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function closeAppDetails() {
+            state.activeModalAppId = null;
+            const detailPage = document.getElementById('app-details-page');
+            const searchHub = document.getElementById('dedicated-search-hub');
+            const storefront = document.getElementById('storefront-view');
+
+            if (detailPage) detailPage.classList.add('hidden');
+            if (searchHub) searchHub.classList.remove('hidden');
+            if (storefront) storefront.classList.remove('hidden');
+        }
+
+        function updateDetailActionArea(app) {
+            const container = document.getElementById('detail-action-container');
+            if (!container) return;
+
+            const isInstalled = state.installedIds.has(app.id);
+            const isInstalling = state.installingIds.has(app.id);
+            const progress = state.installingIds.get(app.id) || 0;
+
+            if (isInstalling) {
+                container.innerHTML = `
+                    <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15">
+                        <div class="flex justify-between text-xs font-bold text-emerald-300 mb-2">
+                            <span>Downloading...</span>
+                            <span>${progress}%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-400 transition-all duration-200 rounded-full" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                `;
+            } else if (isInstalled) {
+                container.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <button onclick="uninstallApp(${app.id})" class="flex-1 py-3 px-4 rounded-full font-bold text-sm border border-white/25 text-white hover:bg-white/10 transition-colors">
+                            Uninstall
+                        </button>
+                        <button onclick="launchApp('${escapeHtml(app.name)}')" class="flex-1 py-3 px-4 rounded-full font-bold text-sm bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-lg transition-colors">
+                            Open
+                        </button>
+                    </div>
+                `;
+            } else if (app.releaseUrl) {
+                container.innerHTML = `
+                    <a href="${app.releaseUrl}" target="_blank" rel="noopener noreferrer" onclick="triggerExternalApkDownload(${app.id});" class="block w-full py-3.5 px-6 rounded-full font-extrabold text-base bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-xl transition-all text-center">
+                        Download
+                    </a>
+                `;
+            } else {
+                container.innerHTML = `
+                    <button onclick="installApp(${app.id})" class="w-full py-3.5 px-6 rounded-full font-extrabold text-base bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-xl transition-all">
+                        ${app.isFree ? 'Install' : 'Buy ' + app.price}
+                    </button>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function shareCurrentApp() {
+            const app = storeCatalog.find(a => a.id === state.activeModalAppId);
+            if (!app) return;
+            const shareText = `${app.name} on Mahim Store`;
+            const tempInput = document.createElement('input');
+            tempInput.value = app.releaseUrl || window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Copied link for ${shareText}`);
+        }
+
+        function toggleWishlist() {
+            const btn = document.getElementById('wishlist-btn');
+            if (!btn) return;
+            const isSaved = btn.classList.toggle('text-play-green');
+            btn.classList.toggle('dark:text-emerald-400', isSaved);
+            showToast(isSaved ? 'Added to Wishlist' : 'Removed from Wishlist');
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Utility: Escape HTML to prevent XSS in dynamic strings
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
