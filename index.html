@@ -364,61 +364,6 @@
                         </div>
                     </div>
 
-                    <!-- Ratings & Reviews Breakdown -->
-                    <div class="pt-6 border-t border-slate-200/80 dark:border-slate-800">
-                        <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-5">
-                            Ratings and reviews
-                        </h2>
-                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-8 p-6 rounded-2xl bg-slate-50 dark:bg-play-darkCard border border-slate-200/70 dark:border-slate-800">
-                            <!-- Big Score -->
-                            <div class="text-center sm:text-left shrink-0">
-                                <div id="detail-big-rating" class="font-display text-5xl font-extrabold text-slate-900 dark:text-white">4.9</div>
-                                <div class="flex items-center justify-center sm:justify-start gap-1 my-2 text-amber-400">
-                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
-                                </div>
-                                <div id="detail-total-reviews-sub" class="text-xs text-slate-500 dark:text-slate-400">12.4K total ratings</div>
-                            </div>
-
-                            <!-- 5-to-1 Star Progress Bars -->
-                            <div class="flex-1 w-full space-y-2">
-                                <div class="flex items-center gap-3 text-xs font-semibold">
-                                    <span class="w-3 text-slate-600 dark:text-slate-400">5</span>
-                                    <div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                                        <div class="h-full bg-play-green dark:bg-emerald-400 rounded-full" style="width: 84%"></div>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-3 text-xs font-semibold">
-                                    <span class="w-3 text-slate-600 dark:text-slate-400">4</span>
-                                    <div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                                        <div class="h-full bg-play-green dark:bg-emerald-400 rounded-full" style="width: 11%"></div>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-3 text-xs font-semibold">
-                                    <span class="w-3 text-slate-600 dark:text-slate-400">3</span>
-                                    <div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                                        <div class="h-full bg-play-green dark:bg-emerald-400 rounded-full" style="width: 3%"></div>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-3 text-xs font-semibold">
-                                    <span class="w-3 text-slate-600 dark:text-slate-400">2</span>
-                                    <div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                                        <div class="h-full bg-play-green dark:bg-emerald-400 rounded-full" style="width: 1%"></div>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-3 text-xs font-semibold">
-                                    <span class="w-3 text-slate-600 dark:text-slate-400">1</span>
-                                    <div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                                        <div class="h-full bg-play-green dark:bg-emerald-400 rounded-full" style="width: 1%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
                 </div>
 
                 <!-- Right Sidebar Column (1/3 width): What's New -->
@@ -520,10 +465,10 @@
 
                     const folderName = folder.split('/').pop();
                     const folderSlug = appFolderSlug(folderName);
-                    const [descriptionResponse, linkResponse, iconResponse] = await Promise.all([
+                    const [descriptionResponse, linkResponse, iconTextResponse] = await Promise.all([
                         fetch('./' + folder + '/description.txt').catch(() => null),
                         fetch('./' + folder + '/Link.txt').catch(() => null),
-                        fetch('./' + folder + '/Icon.png', { method: 'HEAD' }).catch(() => null)
+                        fetch('./' + folder + '/icon.txt').catch(() => null)
                     ]);
 
                     const description = descriptionResponse && descriptionResponse.ok
@@ -531,7 +476,9 @@
                     const linkText = linkResponse && linkResponse.ok
                         ? (await linkResponse.text()).trim() : '';
                     const releaseUrl = linkText.split(/\r?\n/).map(line => line.trim()).find(Boolean) || '';
-                    const iconExists = Boolean(iconResponse && iconResponse.ok);
+                    const iconText = iconTextResponse && iconTextResponse.ok
+                        ? (await iconTextResponse.text()).trim() : '';
+                    const iconUrl = iconText.split(/\r?\n/).map(line => line.trim()).find(line => /^https?:\/\//i.test(line)) || '';
 
                     let app = storeCatalog.find(item =>
                         item.folder === folder ||
@@ -572,7 +519,7 @@
                     app.folder = folder;
                     if (description) app.description = description;
                     if (releaseUrl) app.releaseUrl = releaseUrl;
-                    if (iconExists) app.iconUrl = './' + folder + '/Icon.png';
+                    if (iconUrl) app.iconUrl = iconUrl;
                 }
             } catch (error) {
                 console.warn('Folder-based app catalog could not be loaded; using built-in catalog.', error);
