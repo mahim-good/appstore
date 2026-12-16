@@ -446,7 +446,7 @@
         ];
 
         // Load app entries from apps.json and each app folder's metadata files.
-        // Folder format: folder/description.txt, folder/Link.txt, and folder/icon.txt (direct image URL).
+        // Folder format: apps/app-name/description.txt, apps/app-name/Link.txt, and apps/app-name/icon.txt (direct image URL).
         function appFolderSlug(value) {
             return String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
         }
