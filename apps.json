@@ -1,4 +1,4 @@
 [
-  "molom-runner",
-  "niobium-lite"
+  "apps/molom-runner",
+  "apps/niobium-lite"
 ]
