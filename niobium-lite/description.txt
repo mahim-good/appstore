@@ -1,0 +1,1 @@
+Niobium Lite is an Android browser powered by Android System WebView.
