@@ -1,0 +1,1 @@
+MOLOM Runner is a 3D endless running game featuring four unique worlds—City, Forest, Lava and Cave. Run, jump, slide, climb ramps, collect coins, use power-ups, equip customizable gear, spray graffiti and escape the pursuing police. Survive with a health system, overcome increasingly challenging obstacles and beat your high score!
