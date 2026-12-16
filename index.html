@@ -471,7 +471,7 @@
 
     <script>
         // Store Catalog Data: MOLOM Runner (Game) & Niobium Lite (App)
-        const storeCatalog = [
+        let storeCatalog = [
             {
                 id: 1,
                 name: "MOLOM Runner",
@@ -522,6 +522,85 @@
             }
         ];
 
+        // Load app entries from apps.json and each app folder's metadata files.
+        // Folder format: folder/description.txt, folder/Link.txt, and optional folder/Icon.png.
+        function appFolderSlug(value) {
+            return String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        }
+
+        async function loadAppsFromFolders() {
+            try {
+                const manifestResponse = await fetch('./apps.json?cache=' + Date.now());
+                if (!manifestResponse.ok) throw new Error('Could not load apps.json');
+                const folders = await manifestResponse.json();
+                if (!Array.isArray(folders)) throw new Error('apps.json must contain an array of folder names');
+
+                for (const folderValue of folders) {
+                    if (typeof folderValue !== 'string' || !folderValue.trim()) continue;
+                    const folder = folderValue.trim().replace(/^\/+|\/+$/g, '');
+                    if (folder.split('/').some(part => part === '..' || part === '.')) continue;
+
+                    const folderName = folder.split('/').pop();
+                    const folderSlug = appFolderSlug(folderName);
+                    const [descriptionResponse, linkResponse, iconResponse] = await Promise.all([
+                        fetch('./' + folder + '/description.txt').catch(() => null),
+                        fetch('./' + folder + '/Link.txt').catch(() => null),
+                        fetch('./' + folder + '/Icon.png', { method: 'HEAD' }).catch(() => null)
+                    ]);
+
+                    const description = descriptionResponse && descriptionResponse.ok
+                        ? (await descriptionResponse.text()).trim() : '';
+                    const linkText = linkResponse && linkResponse.ok
+                        ? (await linkResponse.text()).trim() : '';
+                    const releaseUrl = linkText.split(/\r?\n/).map(line => line.trim()).find(Boolean) || '';
+                    const iconExists = Boolean(iconResponse && iconResponse.ok);
+
+                    let app = storeCatalog.find(item =>
+                        item.folder === folder ||
+                        appFolderSlug(item.name) === folderSlug
+                    );
+
+                    if (!app) {
+                        const displayName = folderName.replace(/[-_]+/g, ' ')
+                            .replace(/\b\w/g, letter => letter.toUpperCase());
+                        const nextId = storeCatalog.reduce((maxId, item) => Math.max(maxId, Number(item.id) || 0), 0) + 1;
+                        app = {
+                            id: nextId,
+                            name: displayName,
+                            developer: 'Independent Developer',
+                            type: 'apps',
+                            category: 'Apps',
+                            rating: 4.5,
+                            reviews: 'New',
+                            downloads: '—',
+                            size: 'Unknown',
+                            price: 'Free',
+                            isFree: true,
+                            version: 'Latest Release',
+                            icon: 'app-window',
+                            iconUrl: null,
+                            gradient: 'from-blue-600 via-teal-500 to-emerald-500',
+                            bannerGradient: 'from-slate-900 via-teal-950 to-emerald-950',
+                            badgeText: 'New App',
+                            tags: [],
+                            repoUrl: '',
+                            releaseUrl: '',
+                            description: '',
+                            whatsNew: 'New addition to Mahim Store.'
+                        };
+                        storeCatalog.push(app);
+                    }
+
+                    app.folder = folder;
+                    if (description) app.description = description;
+                    if (releaseUrl) app.releaseUrl = releaseUrl;
+                    if (iconExists) app.iconUrl = './' + folder + '/Icon.png';
+                }
+            } catch (error) {
+                console.warn('Folder-based app catalog could not be loaded; using built-in catalog.', error);
+            }
+        }
+
         // Helper to render official launcher icon with fallback to Lucide icon
         function renderAppIconHtml(app, fallbackSizeClass = "w-8 h-8") {
             if (app.iconUrl) {
@@ -545,7 +624,8 @@
         };
 
         // Initialize Lucide Icons & Render Initial View
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadAppsFromFolders();
             lucide.createIcons();
             renderApps();
             setupSearchListeners();
