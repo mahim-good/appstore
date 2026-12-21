@@ -19,5 +19,7 @@
       },
       "sizeBytes": 0
     }
-  ]
+  ],
+  "packageName": "com.mahim.molomrunner",
+  "versionCode": 1
 }
