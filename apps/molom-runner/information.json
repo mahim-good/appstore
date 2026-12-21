@@ -1,0 +1,23 @@
+{
+  "name": "MOLOM Runner",
+  "developer": "Mahim",
+  "category": "Games",
+  "version": "Latest",
+  "summary": "3D endless running game across four worlds.",
+  "description": "MOLOM Runner is a 3D endless running game featuring four unique worlds—City, Forest, Lava and Cave. Run, jump, slide, climb ramps, collect coins, use power-ups, equip customizable gear, spray graffiti and escape the pursuing police. Survive with a health system, overcome increasingly challenging obstacles and beat your high score!",
+  "icon": "https://raw.githubusercontent.com/mahim11184/Molom_runner_apk/main/app/src/main/res/drawable-nodpi/ic_launcher.png",
+  "versions": [
+    {
+      "version": "Latest",
+      "changelog": "Latest published build.",
+      "apk": "https://github.com/mahim11184/Molom_runner_apk/releases/download/Um/base.apk",
+      "architectures": [
+        "universal"
+      ],
+      "apks": {
+        "universal": "https://github.com/mahim11184/Molom_runner_apk/releases/download/Um/base.apk"
+      },
+      "sizeBytes": 0
+    }
+  ]
+}
