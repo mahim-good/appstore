@@ -1,0 +1,23 @@
+{
+  "name": "Niobium Lite",
+  "developer": "Mahim",
+  "category": "Apps",
+  "version": "Latest",
+  "summary": "Lightweight Android browser powered by System WebView.",
+  "description": "Niobium Lite is an Android browser powered by Android System WebView.",
+  "icon": "https://raw.githubusercontent.com/mahim11184/Niobium-lite/main/ic_launcher.png",
+  "versions": [
+    {
+      "version": "Latest",
+      "changelog": "Latest published build.",
+      "apk": "https://github.com/mahim11184/Niobium-lite/releases/download/0.3/niobium_lite_.apk",
+      "architectures": [
+        "universal"
+      ],
+      "apks": {
+        "universal": "https://github.com/mahim11184/Niobium-lite/releases/download/0.3/niobium_lite_.apk"
+      },
+      "sizeBytes": 0
+    }
+  ]
+}
